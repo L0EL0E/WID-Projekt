@@ -51,8 +51,8 @@ export const Karte = () => {
   return (
     <MapContainer
       center={[47.3725, 8.5388]}
-      zoom={15}
-      style={{ height: "95vh", width: "100%" }}
+      zoom={14.5}
+      style={{ height: "42svh", width: "100%" }}
     >
       <TileLayer
         url="https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.pixelkarte-farbe/default/current/3857/{z}/{x}/{y}.jpeg"
@@ -65,7 +65,7 @@ export const Karte = () => {
       <GeoJSON 
         data={gebiete} 
         onEachFeature={onEachFeature}
-        style={{ color: "#2563eb", fillColor: "#3b82f6", fillOpacity: 0.4, weight: 2 }}
+        style={{ color: "#00ff00", fillColor: "#00ff00", fillOpacity: 0.4, weight: 2 }}
       />
     </MapContainer>
   );
