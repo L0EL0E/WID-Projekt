@@ -1,5 +1,6 @@
 import { Karte } from "./Karte";
 import { Filter } from "./Filter";
+import { Erkundungsgraph } from "./Erkundungsgraph";
 
 
 export const Datenerkundung = () => (
@@ -12,9 +13,9 @@ export const Datenerkundung = () => (
                 <Karte/>
             </div>
             <Filter/>
-            <div className="graph-container">
+            <Erkundungsgraph className="graph-container">
                 platzhalter für Graph
-            </div>
+            </Erkundungsgraph>
         </div>
     </div>
 )

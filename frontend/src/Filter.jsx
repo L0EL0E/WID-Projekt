@@ -1,5 +1,5 @@
 
-import { Button, Checkbox } from "@mui/material";
+import { Button, Checkbox, ButtonGroup } from "@mui/material";
 import FormGroup from '@mui/material/FormGroup';
 import FormControlLabel from '@mui/material/FormControlLabel';
 import Slider from '@mui/material/Slider';
@@ -8,6 +8,9 @@ import Box from '@mui/material/Box';
 import { DatePicker } from '@mui/x-date-pickers/DatePicker';
 import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
 import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
+import dayjs from 'dayjs';
+
+
 
 export const Filter = () => {
     const [temperatur, setTemperatur] = useState([-30, 50]);
@@ -28,24 +31,31 @@ export const Filter = () => {
                     <FormControlLabel control={<Checkbox />} label="Süd" />
                     <FormControlLabel control={<Checkbox />} label="Lintheschergasse" />
                 </FormGroup>
-            <div>Zeitraum:</div>
+            <div>Zeitraum</div>
                 <Box sx={{ display: 'flex', gap: 2, my: 1 }}>
                     <DatePicker
                         label="Von"
+                        format="DD.MM.YYYY"
                         value={fromDate}
                         onChange={(newValue) => setFromDate(newValue)}
                         slotProps={{ textField: { size: 'small' } }}
                     />
                     <DatePicker
                         label="Bis"
+                        format="DD.MM.YYYY"
                         value={toDate}
                         onChange={(newValue) => setToDate(newValue)}
                         slotProps={{ textField: { size: 'small' } }}
                     />
                 </Box>
 
-            <div>Zusammenfassen nach (Stunde, Tag, Woche, Monate)</div>
-            
+            <div>Zusammenfassen nach</div>
+                <ButtonGroup variant="outlined">
+                    <Button>Stunde</Button>
+                    <Button>Tag</Button>
+                    <Button>Woche</Button>
+                    <Button>Monat</Button>
+                </ButtonGroup>
             <div>Personengruppe</div>
                 <FormGroup>
                     <FormControlLabel control={<Checkbox />} label="Erwachsene" />
