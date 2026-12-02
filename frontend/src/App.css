@@ -36,19 +36,44 @@ body {
   margin: 10px;
 }
 
-.graph-container{
+.graph-projektfrage{
   flex: 4;
   background-color: #f9f9f9; /* wieder zum löschen */
   border: 1px dashed #ccc;   /* Optional: Gestrichelter Rahmen für den Platzhalter */
   margin: 10px;
 }
 
+
 .filterbox{
-  flex: 1;
+  width: 450px;
   background-color: #f9f9f9; /* wieder zum löschen */
   border: 1px dashed #ccc;   /* Optional: Gestrichelter Rahmen für den Platzhalter */
   margin: 10px;
 }
+
+
+.visuelleDarstellung{
+  display: flex;
+  flex-direction: column;
+  background-color: #f9f9f9; /* wieder zum löschen */
+  border: 1px dashed #ccc;   /* Optional: Gestrichelter Rahmen für den Platzhalter */
+  margin: 10px;
+}
+.graph{
+  background-color: #f9f9f9; /* wieder zum löschen */
+  border: 1px dashed #ccc;   /* Optional: Gestrichelter Rahmen für den Platzhalter */
+  margin: 10px;
+}
+.fakten{
+  background-color: #f9f9f9; /* wieder zum löschen */
+  border: 1px dashed #ccc;   /* Optional: Gestrichelter Rahmen für den Platzhalter */
+  margin: 10px;
+  padding: 10px;
+}
+
+
+
+
 
 .footer {
   padding: 20px;

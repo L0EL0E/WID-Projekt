@@ -44,7 +44,7 @@ useEffect(() => {
             <div className="karte-container">
                 <Karte/>
             </div>
-            <div className="graph-container" ref={container}>
+            <div className="graph-projektfrage" ref={container}>
                 platzhalter für Graph
             </div>
         </div>

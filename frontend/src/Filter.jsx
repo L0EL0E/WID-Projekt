@@ -32,7 +32,10 @@ export const Filter = () => {
                     <FormControlLabel control={<Checkbox />} label="Lintheschergasse" />
                 </FormGroup>
             <div>Zeitraum</div>
-                <Box sx={{ display: 'flex', gap: 2, my: 1 }}>
+                <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2, my: 1, }} 
+                style={{padding: 5}}
+                sx={{width: 200}}
+                >
                     <DatePicker
                         label="Von"
                         format="DD.MM.YYYY"
@@ -50,7 +53,7 @@ export const Filter = () => {
                 </Box>
 
             <div>Zusammenfassen nach</div>
-                <ButtonGroup variant="outlined">
+                <ButtonGroup variant="outlined" sx={{display:'flex', justifyContent:'center'}}>
                     <Button>Stunde</Button>
                     <Button>Tag</Button>
                     <Button>Woche</Button>
@@ -63,8 +66,8 @@ export const Filter = () => {
                 </FormGroup>
             <div>Richtung</div>
                 <FormGroup>
-                    <FormControlLabel control={<Checkbox />} label="rtl" />
-                    <FormControlLabel control={<Checkbox />} label="ltr" />
+                    <FormControlLabel control={<Checkbox />} label="right to left (rtl)" />
+                    <FormControlLabel control={<Checkbox />} label="left to richt (ltr)" />
                 </FormGroup>
             <div>Temperatur</div>
                 <Slider 
@@ -73,8 +76,9 @@ export const Filter = () => {
                 valueLabelDisplay="auto"
                 min={-30}
                 max={50}
+                sx={{width: 400, display:'block', mx:'auto'}}
                 />
-            <Button variant="outlined">Filter zurücksetzen</Button>
+            <Button variant="outlined" sx={{display:'block', mx:'auto'}}>Filter zurücksetzen</Button>
     </div>
     </LocalizationProvider>
     );
