@@ -26,9 +26,16 @@ export const Fragebeantwortung = ({spec, data, name}) => {
             view.current = null;
         };
     }, [spec, name]);
-
     
-    return () => {    
+useEffect(() => {
+    if (view.current && data) {
+        view.current
+        .data(name, data)
+        .runAsync();
+    }
+}, [data, name])
+    
+    return (      
     <div className="fragebeantwortung">
         <div className="unterkapitel" style={{paddingBottom: 0}}>Projektfrage:</div>
         <div className="unterkapitel" style={{paddingTop: 0}}>An welcher Messstelle sind im gesamten Monat Juni 2025 anteilsmässig am meisten Kinder unterwegs?</div>
@@ -37,9 +44,9 @@ export const Fragebeantwortung = ({spec, data, name}) => {
             <div className="karte-container">
                 <Karte/>
             </div>
-            <div className="graph-container">
+            <div className="graph-container" ref={container}>
                 platzhalter für Graph
             </div>
         </div>
     </div>
-    }}
+    )}
