@@ -37,11 +37,19 @@ body {
 }
 
 .graph-container{
-  flex: 2;
+  flex: 4;
   background-color: #f9f9f9; /* wieder zum löschen */
   border: 1px dashed #ccc;   /* Optional: Gestrichelter Rahmen für den Platzhalter */
   margin: 10px;
 }
+
+.filterbox{
+  flex: 1;
+  background-color: #f9f9f9; /* wieder zum löschen */
+  border: 1px dashed #ccc;   /* Optional: Gestrichelter Rahmen für den Platzhalter */
+  margin: 10px;
+}
+
 .footer {
   padding: 20px;
   color: aliceblue;
