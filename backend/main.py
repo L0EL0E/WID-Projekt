@@ -7,7 +7,7 @@ Das Backend stellt zwei Endpunkte bereit:
     /api/spec   Vega-Lite-Spezifikation OHNE Daten
     /api/data   Nur die Daten 
 
-Starten (im Ordner backend/ (ändern mit ./backend), Umgebung aktiviert):
+Starten (im Ordner backend/ (ändern mit cd ./backend), Umgebung aktiviert):
     python -m uvicorn main:app --reload
 """
 
@@ -16,7 +16,8 @@ import pandas as pd
 from fastapi import (FastAPI, Response)
 from fastapi.middleware.cors import CORSMiddleware
 
-df = pd.read_json("../frontend/src/data/Teildatensatz.json")
+df = pd.read_csv("./data/Gesamtdatensatz.csv")
+df["timestamp"] = pd.to_datetime(df["timestamp"], utc=True)
 df["stunde"] = df["timestamp"].dt.tz_convert("Europe/Zurich").dt.hour
 
 app = FastAPI()
