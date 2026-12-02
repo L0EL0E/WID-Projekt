@@ -1,8 +1,34 @@
 import { Karte } from "./Karte";
+import { useEffect, useRef } from "react";
+import embed from "vega-embed";
 
+export const Fragebeantwortung = ({spec, data, name}) => {
 
+    const container = useRef(null);
+    const view = useRef(null);
+    const latest = useRef(data);
+    latest.current = data
 
-export const Fragebeantwortung = () => (
+    useEffect(() => {
+        if (!spec) return;
+        let result;
+        const startSpec = {
+            ...spec,
+            datasets: {...spec.datasets, [name]: latest.current ?? [] },
+        };
+        embed(container.current, startSpec, {actions: false})
+            .then((res) =>{
+                result = res;
+                view.current = res.view;
+            });
+        return () => {
+            result?.finalize();
+            view.current = null;
+        };
+    }, [spec, name]);
+
+    
+    return () => {    
     <div className="fragebeantwortung">
         <div className="unterkapitel" style={{paddingBottom: 0}}>Projektfrage:</div>
         <div className="unterkapitel" style={{paddingTop: 0}}>An welcher Messstelle sind im gesamten Monat Juni 2025 anteilsmässig am meisten Kinder unterwegs?</div>
@@ -16,4 +42,4 @@ export const Fragebeantwortung = () => (
             </div>
         </div>
     </div>
-)
+    }}
