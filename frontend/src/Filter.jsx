@@ -32,9 +32,8 @@ export const Filter = () => {
                     <FormControlLabel control={<Checkbox />} label="Lintheschergasse" />
                 </FormGroup>
             <div>Zeitraum</div>
-                <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2, my: 1, }} 
+                <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2, my: 1, width: 200}} 
                 style={{padding: 5}}
-                sx={{width: 200}}
                 >
                     <DatePicker
                         label="Von"
