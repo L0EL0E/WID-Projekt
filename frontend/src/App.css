@@ -45,7 +45,7 @@ body {
 
 
 .filterbox{
-  width: 450px;
+  width: 350px;
   background-color: #f9f9f9; /* wieder zum löschen */
   border: 1px dashed #ccc;   /* Optional: Gestrichelter Rahmen für den Platzhalter */
   margin: 10px;

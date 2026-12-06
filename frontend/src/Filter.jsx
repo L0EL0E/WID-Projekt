@@ -19,6 +19,12 @@ export const Filter = () => {
     };
     const [fromDate, setFromDate] = useState(null);
     const [toDate, setToDate] = useState(null);
+    const marks = [
+        {value:-20, label: '-20°C'}, 
+        {value: 0, label: '0°C'},
+        {value:20, label: '20°C'},
+        {value:40, label: '40°C'}
+    ]
 
     return(
     <LocalizationProvider dateAdapter={AdapterDayjs}>
@@ -65,8 +71,8 @@ export const Filter = () => {
                 </FormGroup>
             <div>Richtung</div>
                 <FormGroup>
-                    <FormControlLabel control={<Checkbox />} label="right to left (rtl)" />
-                    <FormControlLabel control={<Checkbox />} label="left to richt (ltr)" />
+                    <FormControlLabel control={<Checkbox />} label="right to left" />
+                    <FormControlLabel control={<Checkbox />} label="left to richt" />
                 </FormGroup>
             <div>Temperatur</div>
                 <Slider 
@@ -75,7 +81,8 @@ export const Filter = () => {
                 valueLabelDisplay="auto"
                 min={-30}
                 max={50}
-                sx={{width: 400, display:'block', mx:'auto'}}
+                marks={marks}
+                sx={{width: 300, display:'block', mx:'auto'}}
                 />
             <Button variant="outlined" sx={{display:'block', mx:'auto'}}>Filter zurücksetzen</Button>
     </div>
