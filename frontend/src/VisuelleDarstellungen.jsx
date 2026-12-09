@@ -3,10 +3,10 @@ import { Graph } from "./Graph";
 
 
 
-export const VisuelleDarstellungen = () => {
+export const VisuelleDarstellungen = ({filter}) => {
     return(
     <div>
-        <Fakten/>
-        <Graph />
+        <Fakten filter={filter}/>
+        <Graph filter={filter}/>
     </div>
 )}
