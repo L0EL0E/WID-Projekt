@@ -72,7 +72,7 @@ export const KarteFrage = () => {
       style={{ height: "42svh", width: "100%" }}
     >
       <TileLayer
-        url="https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.pixelkarte-farbe/default/current/3857/{z}/{x}/{y}.jpeg"
+        url="https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.pixelkarte-grau/default/current/3857/{z}/{x}/{y}.jpeg"
         attribution='&copy; <a href="https://www.swisstopo.admin.ch/">swisstopo</a>'
         minZoom={2}
         maxZoom={18}
