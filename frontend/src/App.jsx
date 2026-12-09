@@ -20,14 +20,14 @@ function App() {
   const [rows, setRows] = useState(null)
 
 useEffect(() =>{
-  fetch(`${API}/spec`)
+  fetch(`${API}/spec/forschungsfrage`)
     .then((res) => res.json())
     .then((res) => setSpec(res))
     .catch((err) => console.error("Spec konnte nicht geladen werden:", err));
 }, []);
 
 useEffect(() => {
-  fetch(`${API}/data?location=${encodeURIComponent(ort)}`)
+  fetch(`${API}/data/forschungsfrage`)
   .then((res) => res.json())
   .then((res) => setRows(res))
   .catch((err) => console.error("Daten konnten nicht geladen werden:", err));

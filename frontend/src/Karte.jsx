@@ -39,6 +39,23 @@ const gebiete = {
   ]
 };
 
+const featureStyle = (feature) =>{
+  if (feature.properties?.name === "Bahnhofstrasse (Süd)") {
+    return {
+      color: "#d90429",
+      weight: 3,
+      fillColor: "#ef233c",
+      fillOpacity: 0.7,
+    }
+  };
+  return{
+    color: "#00ff00",
+    weight: 3,
+    fillColor: "#00ff00",
+    fillOpacity: 0.7,
+  }
+}
+
 export const Karte = () => {
   const onEachFeature = (feature, layer) => {
     if (feature.properties && feature.properties.name) {
@@ -65,7 +82,7 @@ export const Karte = () => {
       <GeoJSON 
         data={gebiete} 
         onEachFeature={onEachFeature}
-        style={{ color: "#00ff00", fillColor: "#00ff00", fillOpacity: 0.4, weight: 2 }}
+        style={featureStyle}
       />
     </MapContainer>
   );

@@ -13,35 +13,45 @@ Starten (im Ordner backend/ (ändern mit cd ./backend), Umgebung aktiviert):
 
 import altair as alt
 import pandas as pd
-from fastapi import (FastAPI, Response)
+from fastapi import (FastAPI, Response, Request)
 from fastapi.middleware.cors import CORSMiddleware
+import os, time
 
 df = pd.read_csv("./data/Gesamtdatensatz.csv")
-df["timestamp"] = pd.to_datetime(df["timestamp"], utc=True)
-df["stunde"] = df["timestamp"].dt.tz_convert("Europe/Zurich").dt.hour
+df["ts_zurich"] = pd.to_datetime(df["timestamp"], utc=True).dt.tz_convert("Europe/Zurich")
+df["stunde"] = df["ts_zurich"].dt.hour
 
 app = FastAPI()
+origins = [os.getenv("FRONTEND_ORIGIN") or "" , "http://localhost:5173"]
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173"],
+    allow_origins=origins,
     allow_methods=["*"],
     allow_headers=["*"],
 )
 
-@app.get("/api/spec")
-def spec():
+hover = alt.selection_point(on='pointerover', empty=False)
+
+async def def_global_header(request: Request, call_next):
+    start = time.perf_counter()
+    response = await call_next(request)
+    duration_ms = (time.perf_counter() - start) * 1000
+    response.headers["X-Process-Time"] = f"{duration_ms:.2f} ms"
+    return response
+
+def def_spec_forschungsfrage():
     chart = (
         alt.Chart(alt.NamedData(name="passanten"))
-        .mark_line()
+        .mark_bar()
         .encode(
-            x=alt.X(
-                "stunde:O", title="Stunde"
-            ),
-            y=alt.Y(
-                "n:Q", title="Ø Passanten pro Stunde"
-            ),
-        )
+            x=alt.X("location_name:N", title="Messstelle"),  
+            y=alt.Y("kinder:Q", title="Anzahl Kinder"),
+        tooltip=[
+            alt.Tooltip("location_name:N", title="Messstelle"),
+            alt.Tooltip("kinder:Q", title="Anzahl Kinder")
+        ]
+        ).add_params(hover)
         .properties(
             width="container",
             height=250,
@@ -49,14 +59,33 @@ def spec():
     )
     return chart.to_dict()
 
-@app.get("/api/data")
-def data(location: str ="Bahnhofstrasse (Mitte)"):
-    d = df[df["location_name"] == location]
-    print(d.columns)
+def def_data_forschungsfrage(month: str = "2025-06"):
+    year_str, month_str = month.split("-")
+    year, m = int(year_str), int(month_str)
+    
+    d = df[(df["ts_zurich"].dt.year == year) & (df["ts_zurich"].dt.month == m)]
+
     agg = (
-        d.groupby("stunde", as_index=False)["pedestrians_count"]
-        .mean()
-        .rename(columns={"pedestrians_count": "n"})
-        .round(1)
+        d.groupby("location_name", as_index=False)["child_pedestrians_count"]
+        .sum()
+        .rename(columns={"child_pedestrians_count": "kinder"})
     )
+    agg["kinder"] = agg["kinder"].round().astype(int)
+    agg["monat"] = month
+
     return Response(agg.to_json(orient="records"), media_type="application/json")
+
+@app.middleware("http")
+def global_header(request: Request, call_next):
+    return def_global_header(request, call_next)
+
+
+
+@app.get("/api/spec/forschungsfrage")
+def spec_forschungsfrage():
+    return def_spec_forschungsfrage()
+
+
+@app.get("/api/data/forschungsfrage")
+def data_forschungsfrage():
+    return def_data_forschungsfrage()
