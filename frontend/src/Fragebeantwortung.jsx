@@ -1,4 +1,4 @@
-import { Karte } from "./Karte";
+import { KarteFrage } from "./Karte_Frage";
 import { useEffect, useRef } from "react";
 import embed from "vega-embed";
 
@@ -42,7 +42,7 @@ useEffect(() => {
         <div className="darstellungen">
             
             <div className="karte-container">
-                <Karte/>
+                <KarteFrage/>
             </div>
             <div className="graph-projektfrage" ref={container}>
             </div>

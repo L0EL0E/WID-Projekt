@@ -1,4 +1,4 @@
-import { Karte } from "./Karte";
+import { KarteExploration } from "./Karte_Exploration";
 import { Filter } from "./Filter";
 import { VisuelleDarstellungen } from "./VisuelleDarstellungen";
 
@@ -10,7 +10,7 @@ export const Datenerkundung = () => (
         <div className="darstellungen">
             
             <div className="karte-container">
-                <Karte/>
+                <KarteExploration/>
             </div>
             <Filter/>
             <VisuelleDarstellungen/>
