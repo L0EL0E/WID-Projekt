@@ -1,12 +1,12 @@
-
+import Ente from './data/Ente.gif'
 
 
 export const Header = () => (
     
-    <div className="header">
+    <div>
         <header>
-            <div>Passantendaten Stadt Zürich</div>
-
+            <div className="header">Passantendaten Stadt Zürich</div>
+            <img className="headerEnte" src={Ente}/>
         </header>
     </div>
 )

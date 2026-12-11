@@ -1,4 +1,5 @@
-<h4>Starten und Beenden des Projekt mit Datei</h4>
+<h3>Starten und Beenden des Projekt</h3>
+<h4>mit Datei</h4>
 <p>Für das Starten der Websetie/Server kann die Datei "start-server.ps1" ausgeführt werden.<br>
 Dabei werden folgende Schritte ausgeführt:</p>
 <ol>
@@ -16,10 +17,10 @@ Dabei werden folgende Schritte ausgeführt:</p>
     <li>startet das Frontend</li>
 </ol>
 <p>Dabei werden zwei neue Terminals geöffnet in welchen der Backenserver und das Frontend läuft.<br>
-Sobald beides läuft kann über "http.localhost:5173" die Webseite aufgerufen werden.</p>
+Sobald beides läuft kann über "http.localhost:5173" (falls der Port 5173 schon belegt ist, wird der neue Port im Frontend ausgegeben) die Webseite aufgerufen werden.</p>
 <p>Für das saubere Beenden müssen die Prozesse des Backendserver und des Frontendgestoppt werden. Dies macht man in den Terminals, jeweils mit der Tastenkombination "ctrl + c".</p>
 
-<h4>Manuelles Starten und Beenden des Projekt</h4>
+<h4>manuell</h4>
 <p>Falls die Server manuell gestrartet werden wollen sind fogende Schritte auszuführen:</p>
 <ol>
     <li>starten des Backenserver mittels "python -m uvicorn main:app --reload"</li>
@@ -35,5 +36,5 @@ Sobald beides läuft kann über "http.localhost:5173" die Webseite aufgerufen we
         <li>achte darauf, dass dein working directory im Frontendordner ist</li>
     </ul>
 </ol>
-
+<p>Sobald beides läuft kann über "http.localhost:5173" (falls der Port 5173 schon belegt ist, wird der neue Port im Frontend ausgegeben) die Webseite aufgerufen werden.</p>
 <p>Für das saubere Beenden müssen die Prozesse des Backendserver und des Frontendgestoppt werden. Dies macht man in den Terminals, jeweils mit der Tastenkombination "ctrl + c".</p>

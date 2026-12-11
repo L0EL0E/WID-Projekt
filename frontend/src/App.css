@@ -9,6 +9,15 @@ body {
   font-weight: bold;
   background-color: #0b3a6b;
   padding: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.headerEnte{
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
 }
 
 .unterkapitel{

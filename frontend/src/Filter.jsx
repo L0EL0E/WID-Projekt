@@ -7,6 +7,7 @@ import Box from '@mui/material/Box';
 import { DatePicker } from '@mui/x-date-pickers/DatePicker';
 import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
 import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
+import dayjs from "dayjs";
 
 
 export const Filter = ({filter, setFilter, reset_filter_button}) => {
@@ -56,8 +57,8 @@ export const Filter = ({filter, setFilter, reset_filter_button}) => {
                         label="Nord" />
                     <FormControlLabel 
                         control={<Checkbox
-                            checked={filter.standorte.includes("Süd")}
-                            onChange={() => handleArrayChange("standorte", "Süd")}
+                            checked={filter.standorte.includes("Mitte")}
+                            onChange={() => handleArrayChange("standorte", "Mitte")}
                             />} 
                         label="Mitte" />
                     <FormControlLabel 
@@ -84,6 +85,8 @@ export const Filter = ({filter, setFilter, reset_filter_button}) => {
                         value={filter.vonDatum}
                         onChange={(newValue) => setFilter((prev) => ({...prev, vonDatum: newValue}))}
                         slotProps={{ textField: { size: 'small' } }}
+                        minDate={dayjs('2021-09-28')}
+                        maxDate={dayjs('2025-07-30')}
                     />
                     <DatePicker
                         label="Bis"
@@ -91,6 +94,8 @@ export const Filter = ({filter, setFilter, reset_filter_button}) => {
                         value={filter.bisDatum}
                         onChange={(newValue) => setFilter((prev) => ({...prev, bisDatum: newValue}))}
                         slotProps={{ textField: { size: 'small' } }}
+                        minDate={dayjs('2021-09-28')}
+                        maxDate={dayjs('2025-07-30')}
                     />
                 </Box>
 
