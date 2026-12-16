@@ -139,7 +139,7 @@ export const Filter = ({filter, setFilter, reset_filter_button}) => {
                         checked={filter.richtungen.includes("left to right")}
                         onChange={() => handleArrayChange("richtungen", "left to right")}
                         />} 
-                        label="left to richt" />
+                        label="left to right" />
                 </FormGroup>
 
             <div>Temperatur</div>

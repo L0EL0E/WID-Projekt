@@ -15,7 +15,7 @@ Starten (im Ordner backend/ (ändern mit cd ./backend), Umgebung aktiviert):
 
 import altair as alt
 import pandas as pd
-from fastapi import (FastAPI, Response, Request)
+from fastapi import (FastAPI, Response, Request, Query)
 from fastapi.middleware.cors import CORSMiddleware
 import os, time
 
@@ -157,7 +157,7 @@ def def_data_datenerkundung(
         "Stunde": "h",
         "Tag": "D",
         "Woche": "W",
-        "Monat": "ME",
+        "Monat": "M",
     }
     freq = freq_map.get(gruppierung, "D")
     d["zeit"] = d["ts_zurich"].dt.tz_localize(None).dt.to_period(freq).dt.start_time.astype(str)
@@ -190,12 +190,12 @@ def data_forschungsfrage():
 
 @app.get("/api/data/datenerkundung")
 def data_datenerkundung(
-    standorte: list[str] | None = None,
+    standorte: list[str] | None = Query(default=None),
     von_datum: str | None = None,
     bis_datum: str | None = None,
     gruppierung: str = "Tag",
-    personengruppen: list[str] | None = None,
-    richtungen: list[str] | None = None,
+    personengruppen: list[str] | None = Query(default=None),
+    richtungen: list[str] | None = Query(default=None),
     temp_min: float = -30.0,
     temp_max: float = 50.0,
 ):
