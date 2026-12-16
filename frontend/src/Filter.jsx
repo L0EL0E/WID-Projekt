@@ -110,7 +110,7 @@ export const Filter = ({filter, setFilter, reset_filter_button}) => {
                         >Tag</Button>
                     <Button variant={filter.gruppierung === "Woche" ? "contained" : "outlined"}
                         onClick={() => handleGruppierungChange("Woche")}
-                        >Woch</Button>
+                        >Woche</Button>
                     <Button variant={filter.gruppierung === "Monat" ? "contained" : "outlined"}
                         onClick={() => handleGruppierungChange("Monat")}
                         >Monat</Button>
@@ -136,8 +136,8 @@ export const Filter = ({filter, setFilter, reset_filter_button}) => {
                         onChange={() => handleArrayChange("richtungen", "right to left")}
                         />} label="right to left" />
                     <FormControlLabel control={<Checkbox 
-                        checked={filter.richtungen.includes("left to richt")}
-                        onChange={() => handleArrayChange("richtungen", "left to richt")}
+                        checked={filter.richtungen.includes("left to right")}
+                        onChange={() => handleArrayChange("richtungen", "left to right")}
                         />} 
                         label="left to richt" />
                 </FormGroup>
@@ -152,7 +152,7 @@ export const Filter = ({filter, setFilter, reset_filter_button}) => {
                 marks={marks}
                 sx={{width: 300, display:'block', mx:'auto'}}
                 />
-            <Button variant="outlined" sx={{display:'block', mx:'auto'}}>Filter zurücksetzen</Button>
+            <Button variant="outlined" sx={{display:'block', mx:'auto'}} onClick={reset_filter_button}>Filter zurücksetzen</Button>
     </div>
     </LocalizationProvider>
     );

@@ -35,9 +35,18 @@ body {
 .darstellungen {
   display: flex;
   flex-direction: row;
+  flex-wrap: wrap;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
   gap: 20px; /* Abstand zwischen Karte und Graph */
   padding: 10px;
   min-height: 30vh;
+}
+
+.darstellungen > *{
+  min-width: 0;
+  max-width: 100%;
 }
 
 .karte-container{
@@ -52,14 +61,12 @@ body {
   margin: 10px;
 }
 
-
 .filterbox{
   width: 350px;
   background-color: #f9f9f9; /* wieder zum löschen */
   border: 1px dashed #ccc;   /* Optional: Gestrichelter Rahmen für den Platzhalter */
   margin: 10px;
 }
-
 
 .visuelleDarstellung{
   display: flex;
@@ -68,21 +75,23 @@ body {
   border: 1px dashed #ccc;   /* Optional: Gestrichelter Rahmen für den Platzhalter */
   margin: 10px;
 }
+
 .graph{
   background-color: #f9f9f9; /* wieder zum löschen */
   border: 1px dashed #ccc;   /* Optional: Gestrichelter Rahmen für den Platzhalter */
   margin: 10px;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow: hidden;
 }
+
 .fakten{
   background-color: #f9f9f9; /* wieder zum löschen */
   border: 1px dashed #ccc;   /* Optional: Gestrichelter Rahmen für den Platzhalter */
   margin: 10px;
   padding: 10px;
 }
-
-
-
-
 
 .footer {
   padding: 20px;

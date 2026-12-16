@@ -35,6 +35,13 @@ app.add_middleware(
 
 hover = alt.selection_point(on='pointerover', empty=False)
 
+standorte_map = {
+    "Nord": "Bahnhofstrasse (Nord)",
+    "Mitte": "Bahnhofstrasse (Mitte)",
+    "Süd": "Bahnhofstrasse (Süd)",
+    "Lintheschergasse": "Lintheschergasse",
+}
+
 async def def_global_header(request: Request, call_next):
     start = time.perf_counter()
     response = await call_next(request)
@@ -62,7 +69,45 @@ def def_spec_forschungsfrage():
     return chart.to_dict()
 
 def def_spec_datenerkundung():
-    return
+    chart = (
+        alt.Chart(alt.NamedData(name="erkundung"))
+        .mark_line(point=alt.OverlayMarkDef(size=25))
+        .encode(
+            x=alt.X("zeit:T", title="Zeitraum", axis=alt.Axis(labelOverlap="parity")),
+            y=alt.Y("anzahl:Q", title="Anzahl Passanten"),
+            color=alt.Color("location_name:N", title="Messstelle"),
+            tooltip=[
+                alt.Tooltip("zeit:T", title="Zeitraum"),
+                alt.Tooltip("anzahl:Q", title="Anzahl"),
+                alt.Tooltip("location_name:N", title="Messstelle")
+            ],
+        )
+        .add_params(hover)
+        .properties(width="container", height=250)
+    )
+    return chart.to_dict()
+
+def waehle_zaehlspalte(personengruppen: list[str], richtungen: list[str]) -> str:
+    pg = set(personengruppen)
+    ri = set(richtungen)
+
+    if pg == {"Kinder"} and ri == {"right to left"}:
+        return "child_rtl_pedestrians_count"
+    if pg == {"Kinder"} and ri == {"left to right"}:
+        return "child_ltr_pedestrians_count"
+    if pg == {"Erwachsene"} and ri == {"right to left"}:
+        return "adult_rtl_pedestrians_count"
+    if pg == {"Erwachsene"} and ri == {"left to right"}:
+        return "adult_ltr_pedestrians_count"
+    if pg == {"Kinder"}:
+        return "child_pedestrians_count"
+    if pg == {"Erwachsene"}:
+        return "adult_pedestrians_count"
+    if ri == {"right to left"}:
+        return "rtl_pedestrians_count"
+    if ri == {"left to right"}:
+        return "ltr_pedestrians_count"
+    return "pedestrians_count"
 
 def def_data_forschungsfrage(month: str = "2025-06"):
     year_str, month_str = month.split("-")
@@ -80,8 +125,52 @@ def def_data_forschungsfrage(month: str = "2025-06"):
 
     return Response(agg.to_json(orient="records"), media_type="application/json")
 
-def def_data_datenerkundung():
-    return
+def def_data_datenerkundung(
+    standorte: list[str] | None = None,
+    von_datum: str | None = None,
+    bis_datum: str | None = None,
+    gruppierung: str = "Tag",
+    personengruppen: list[str] | None = None,
+    richtungen: list[str] | None = None,
+    temp_min: float = -30.0,
+    temp_max: float = 50.0,
+):
+    standorte = standorte or []
+    personengruppen = personengruppen or []
+    richtungen = richtungen or []
+
+    d = df[(df["temperature"] >= temp_min) & (df["temperature"] <= temp_max)].copy()
+
+    if standorte:
+        mapped = [standorte_map.get(s, s) for s in standorte]
+        d = d[d["location_name"].isin(mapped)]
+
+    if von_datum:
+        von_ts = pd.Timestamp(von_datum, tz="Europe/Zurich")
+        d = d[d["ts_zurich"] >= von_ts]
+
+    if bis_datum:
+        bis_ts = pd.Timestamp(bis_datum, tz="Europe/Zurich") + pd.Timedelta(days=1)
+        d = d[d["ts_zurich"] < bis_ts]
+
+    freq_map = {
+        "Stunde": "h",
+        "Tag": "D",
+        "Woche": "W",
+        "Monat": "ME",
+    }
+    freq = freq_map.get(gruppierung, "D")
+    d["zeit"] = d["ts_zurich"].dt.tz_localize(None).dt.to_period(freq).dt.start_time.astype(str)
+
+    col = waehle_zaehlspalte(personengruppen, richtungen)
+    agg = (
+        d.groupby(["zeit", "location_name"], as_index=False)[col]
+        .sum()
+        .rename(columns={col: "anzahl"})
+    )
+    agg["anzahl"] = agg["anzahl"].round().astype(int)
+
+    return Response(agg.to_json(orient="records"), media_type="application/json")
 
 @app.middleware("http")
 def global_header(request: Request, call_next):
@@ -100,5 +189,23 @@ def data_forschungsfrage():
     return def_data_forschungsfrage()
 
 @app.get("/api/data/datenerkundung")
-def data_datenerkundung():
-    return def_data_datenerkundung()
+def data_datenerkundung(
+    standorte: list[str] | None = None,
+    von_datum: str | None = None,
+    bis_datum: str | None = None,
+    gruppierung: str = "Tag",
+    personengruppen: list[str] | None = None,
+    richtungen: list[str] | None = None,
+    temp_min: float = -30.0,
+    temp_max: float = 50.0,
+):
+    return def_data_datenerkundung(
+        standorte=standorte,
+        von_datum=von_datum,
+        bis_datum=bis_datum,
+        gruppierung=gruppierung,
+        personengruppen=personengruppen,
+        richtungen=richtungen,
+        temp_min=temp_min,
+        temp_max=temp_max,
+    )
