@@ -41,7 +41,7 @@ useEffect(() => {
         <div className="unterkapitel" style={{paddingTop: 0}}>An welcher Messstelle sind im gesamten Monat Juni 2025 anteilsmässig am meisten Kinder unterwegs?</div>
         <div className="darstellungen">
             
-            <div className="karte-container">
+            <div className="karte-fragestellung">
                 <KarteFrage/>
             </div>
             <div className="graph-projektfrage" ref={container}>

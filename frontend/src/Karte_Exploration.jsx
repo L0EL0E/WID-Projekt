@@ -53,7 +53,7 @@ export const KarteExploration = () => {
     <MapContainer
       center={[47.3725, 8.5388]}
       zoom={14.5}
-      style={{ height: "42svh", width: "100%" }}
+      style={{ height: "58svh", width: "100%" }}
     >
       <TileLayer
         url="https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.pixelkarte-grau/default/current/3857/{z}/{x}/{y}.jpeg"

@@ -42,16 +42,16 @@ const gebiete = {
 const featureStyle = (feature) =>{
   if (feature.properties?.name === "Bahnhofstrasse (Süd)") {
     return {
-      color: "#d90429",
+      color: "#00ff00",
       weight: 3,
-      fillColor: "#ef233c",
+      fillColor: "#00ff00",
       fillOpacity: 0.7,
     }
   };
   return{
-    color: "#00ff00",
+    color: "#d90429",
     weight: 3,
-    fillColor: "#00ff00",
+    fillColor: "#ef233c",
     fillOpacity: 0.7,
   }
 }

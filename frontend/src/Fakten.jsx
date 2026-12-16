@@ -1,4 +1,3 @@
-import { Button } from "@mui/material"
 
 export const Fakten = ({filter, data = []}) => {
     const rows = Array.isArray(data) ? data : [];
@@ -12,9 +11,10 @@ export const Fakten = ({filter, data = []}) => {
 
     return(
     <div className="fakten">
-        <div><strong>Kennzahlen</strong></div>
-        <div>Gesamt: {gesamt.toLocaleString("de-CH")}</div>
-        <div>Durchschnitt ({filter.gruppierung}): {durchschnitt.toLocaleString("de-CH")}</div>
+        <div><strong>Kennzahlen:</strong></div>
+        <div>Gesamt: {gesamt.toLocaleString("de-CH")}, </div>
+
+        <div> Durchschnitt ({filter.gruppierung}): {durchschnitt.toLocaleString("de-CH")}</div>
         <div>Spitzenwert: {maximum.toLocaleString("de-CH")}</div>
         <div>Datensätze: {rows.length}</div>
         <div>

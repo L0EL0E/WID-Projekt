@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
 import { KarteExploration } from "./Karte_Exploration";
 import { Filter } from "./Filter";
-import { VisuelleDarstellungen } from "./VisuelleDarstellungen";
 import dayjs from "dayjs";
+import { Fakten } from "./Fakten";
+import { Graph } from "./Graph";
 
 const API = "http://localhost:8000/api"
 
@@ -59,8 +60,8 @@ export const Datenerkundung = () => {
     return(
     <div className="datenerkundung">
         <div className="unterkapitel">Datenerkundung</div>
-        <div style={{padding: 10}}>
-            Nun bist du an der Reihe, erkunde die Daten auf deine Weise
+        <div style={{padding: 10, backgroundColor: '#f3f8fe'}}>
+            Nun bist du an der Reihe, erkunde die Daten auf deine Weise und versuche dich durch die verschiedenen Filter zu klicken
         </div>
         <div className="darstellungen">          
             <div className="karte-container">
@@ -71,12 +72,10 @@ export const Datenerkundung = () => {
             setFilter={setFilter}
             reset_filter_button={reset_filter_button}
             />
-            <VisuelleDarstellungen 
-                filter={filter}
-                spec={spec}
-                data={rows}
-                name="erkundung"
-            />
+            <Fakten filter={filter} data={rows} ></Fakten>
+            <Graph filter={filter} spec={spec} data={rows} name="erkundung"/>
+            
+
         </div>
     </div>
     );
