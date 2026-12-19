@@ -1,4 +1,3 @@
-import { useState } from "react";
 import { FilterRechts } from "./FilterRechts";
 import { FilterLinks } from "./FilterLinks";
 import { Button } from "@mui/material";
@@ -6,14 +5,6 @@ import { Button } from "@mui/material";
 
 
 export const Filter = ({filter, setFilter, reset_filter_button}) => {
-    const [fromDate, setFromDate] = useState(null);
-    const [toDate, setToDate] = useState(null);
-    const marks = [
-        {value:-20, label: '-20°C'}, 
-        {value: 0, label: '0°C'},
-        {value:20, label: '20°C'},
-        {value:40, label: '40°C'}
-    ]
     const handleArrayChange = (feld, wert) => {
         setFilter((prev) => ({
             ...prev,

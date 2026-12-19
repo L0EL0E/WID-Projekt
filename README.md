@@ -23,6 +23,13 @@ WID-Projekt/
 
 ---
 
+## Fokusfrage
+**An welcher Messstelle sind im gesamten Monat Juni 2025 anteilsmässig am meisten Kinder unterwegs?**
+Beantwortet wird sie mit einem Balkendiagramm (Anteil Kinder pro Messstelle) und einer Karte,
+auf der die Messstelle mit dem höchsten Anteil hervorgehoben ist.
+
+
+
 ## Features & Funktionen
 
 1. **Beantwortung der Forschungsfrage:**

@@ -40,7 +40,7 @@ const gebiete = {
 };
 
 
-export const KarteExploration = () => {
+export const KarteExploration = ({ filter, setFilter}) => {
   const onEachFeature = (feature, layer) => {
     if (feature.properties && feature.properties.name) {
       layer.bindPopup(

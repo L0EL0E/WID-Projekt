@@ -1,16 +1,14 @@
-import { useState } from "react";
 import { Button, Checkbox, ButtonGroup } from "@mui/material";
 import FormGroup from '@mui/material/FormGroup';
 import FormControlLabel from '@mui/material/FormControlLabel';
 import Slider from '@mui/material/Slider';
 import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
 import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
+import { useState, useEffect } from "react";
 
 
 
-export const FilterRechts = ({filter, setFilter, reset_filter_button}) => {
-    const [fromDate, setFromDate] = useState(null);
-    const [toDate, setToDate] = useState(null);
+export const FilterRechts = ({filter, setFilter}) => {
     const marks = [
         {value:-20, label: '-20°C'}, 
         {value: 0, label: '0°C'},
@@ -39,6 +37,10 @@ export const FilterRechts = ({filter, setFilter, reset_filter_button}) => {
             temperatur: newValue,
         }));
     };
+  const [tempLokal, setTempLokal] = useState(filter.temperatur) // lokaler Zwischenstand für Temperatur
+    useEffect(() => {setTempLokal(filter.temperatur); }, [filter.temperatur])
+
+
 
     return(
     <LocalizationProvider dateAdapter={AdapterDayjs}>
@@ -88,8 +90,9 @@ export const FilterRechts = ({filter, setFilter, reset_filter_button}) => {
 
             <div>Temperatur</div>
                 <Slider 
-                value={filter.temperatur} 
-                onChange={handleTemperaturSliderChange}
+                value={tempLokal} 
+                onChange={(e, v) => setTempLokal(v)} // Anzeige
+                onChangeCommitted={(e, v) => setFilter(prev => ({ ...prev, temperatur: v }))}  // löst Request aus
                 valueLabelDisplay="auto"
                 min={-30}
                 max={50}

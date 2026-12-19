@@ -1,4 +1,3 @@
-import { useState } from "react";
 import FormGroup from '@mui/material/FormGroup';
 import FormControlLabel from '@mui/material/FormControlLabel';
 import Box from '@mui/material/Box';
@@ -9,15 +8,7 @@ import dayjs from "dayjs";
 import { Checkbox } from "@mui/material";
 
 
-export const FilterLinks = ({filter, setFilter, reset_filter_button}) => {
-    const [fromDate, setFromDate] = useState(null);
-    const [toDate, setToDate] = useState(null);
-    const marks = [
-        {value:-20, label: '-20°C'}, 
-        {value: 0, label: '0°C'},
-        {value:20, label: '20°C'},
-        {value:40, label: '40°C'}
-    ]
+export const FilterLinks = ({filter, setFilter}) => {
     const handleArrayChange = (feld, wert) => {
         setFilter((prev) => ({
             ...prev,
