@@ -51,7 +51,9 @@ export const Datenerkundung = () => {
         params.append("temp_max", filter.temperatur[1]);
 
         fetch(`${API}/data/datenerkundung?${params.toString()}`)
-        .then((res) => res.json())
+            .then((res) => {
+                if (!res.ok) throw new Error(`HTTP error! Status: ${res.status}`);  // Fehler und fehlende Daten abfragen
+                return res.json();})
         .then((res) => setRows(res))
         .catch((err) => console.error("Daten konnten nicht geladen werden:", err));
 

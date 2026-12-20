@@ -41,13 +41,40 @@ const gebiete = {
 
 
 export const KarteExploration = ({ filter, setFilter}) => {
+  // "Bahnhofstrasse (Süd)" -> "Süd", "Lintheschergasse" bleibt gleich
+  const kurzname = (name) => name.replace("Bahnhofstrasse (", "").replace(")", "");
+
   const onEachFeature = (feature, layer) => {
     if (feature.properties && feature.properties.name) {
       layer.bindPopup(
         `<strong>${feature.properties.name}</strong><br/>`
       );
-    }
-  };
+        // Klick: Standort in filter.standorte ein oder ausschalten
+        layer.on("click", () => {
+          const k = kurzname(feature.properties.name);
+          setFilter((prev) => ({
+            ...prev,
+            standorte: prev.standorte.includes(k)
+              ? prev.standorte.filter((s) => s !== k)
+              : [...prev.standorte, k],
+          }));
+        });
+      }
+    };
+
+    // Aktiv = grün, nicht gewählt = grau (keine Auswahl = alle grün)
+    const style = (feature) => {
+      const aktiv =
+        filter.standorte.length === 0 ||
+        filter.standorte.includes(kurzname(feature.properties.name));
+      return {
+        color: aktiv ? "#00ff00" : "#888888",
+        weight: 3,
+        fillColor: aktiv ? "#00ff00" : "#bbbbbb",
+        fillOpacity: aktiv ? 0.7 : 0.3,
+      };
+    };
+    
 
   return (
     <MapContainer
@@ -64,9 +91,11 @@ export const KarteExploration = ({ filter, setFilter}) => {
       />
       
       <GeoJSON 
+        key={filter.standorte.join(",")}
         data={gebiete} 
         onEachFeature={onEachFeature}
-        style={{color: "#00ff00", weight: 3, fillColor: "#00ff00", fillOpacity: 0.7,}}/>
+        style={style}
+        />
     </MapContainer>
   );
 };

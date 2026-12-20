@@ -52,13 +52,15 @@ async def def_global_header(request: Request, call_next):
 def def_spec_forschungsfrage():
     chart = (
         alt.Chart(alt.NamedData(name="passanten"))
-        .mark_bar()
+        .mark_bar(color='#0b3a6b')
         .encode(
             x=alt.X("location_name:N", title="Messstelle"),  
-            y=alt.Y("kinder:Q", title="Anzahl Kinder"),
+            y=alt.Y("anteil:Q", title="Anteil Kinder", axis=alt.Axis(format="%")),
         tooltip=[
             alt.Tooltip("location_name:N", title="Messstelle"),
-            alt.Tooltip("kinder:Q", title="Anzahl Kinder")
+            alt.Tooltip("anteil:Q", title="Anteil Kinder", format=".2%"),
+            alt.Tooltip("kinder:Q", title="Anzahl Kinder"),      
+            alt.Tooltip("gesamt:Q", title="Passanten gesamt", format=","),
         ]
         ).add_params(hover)
         .properties(
@@ -116,11 +118,13 @@ def def_data_forschungsfrage(month: str = "2025-06"):
     d = df[(df["ts_zurich"].dt.year == year) & (df["ts_zurich"].dt.month == m)]
 
     agg = (
-        d.groupby("location_name", as_index=False)["child_pedestrians_count"]
-        .sum()
-        .rename(columns={"child_pedestrians_count": "kinder"})
+        d.groupby("location_name", as_index=False)
+        .agg(kinder=("child_pedestrians_count", "sum"),
+             gesamt=("pedestrians_count", "sum"))
     )
+    agg["anteil"] = (agg["kinder"] / agg["gesamt"]).fillna(0).round(4) # fillna verhinter null (falss Messung 0 hat)
     agg["kinder"] = agg["kinder"].round().astype(int)
+    agg["gesamt"] = agg["gesamt"].round().astype(int)
     agg["monat"] = month
 
     return Response(agg.to_json(orient="records"), media_type="application/json")

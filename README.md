@@ -2,7 +2,7 @@
 
 Interaktive Web-Applikation zur Visualisierung und Exploration von Passantenfrequenzen an ausgewählten Messstellen in Zürich (Bahnhofstrasse Nord/Mitte/Süd und Lintheschergasse).
 
-Entwickelt im Rahmen des Moduls *Webprogrammierung und interaktive Datenvisualisierung*.
+Entwickelt con Anja Boog und Laurin Steinmann im Rahmen des Moduls *Webprogrammierung und interaktive Datenvisualisierung*.
 
 ---
 
@@ -25,29 +25,27 @@ WID-Projekt/
 
 ## Fokusfrage
 **An welcher Messstelle sind im gesamten Monat Juni 2025 anteilsmässig am meisten Kinder unterwegs?**
-Beantwortet wird sie mit einem Balkendiagramm (Anteil Kinder pro Messstelle) und einer Karte,
-auf der die Messstelle mit dem höchsten Anteil hervorgehoben ist.
-
-
+Beantwortet wird sie mit einem Balkendiagramm (Anteil Kinder pro Messstelle, im Verhältnis zu allen Passanten) und einer Karte, auf der die Messstelle mit dem höchsten Anteil hervorgehoben ist.
 
 ## Features & Funktionen
 
 1. **Beantwortung der Forschungsfrage:**
    - Visualisierung und Analyse der Anzahl Kinder an den verschiedenen Messstellen.
 2. **Interaktive Datenerkundung:**
-   - **Standortauswahl:** Bahnhofstrasse Nord, Mitte, Süd und Lintheschergasse.
+   - **Standortauswahl:** Bahnhofstrasse Nord, Mitte, Süd und Lintheschergasse. Möglich in der Filterbox mittels Checkbox und in der Karte (Mehrfachauswahl möglich)
    - **Zeitraumfilter:** Flexibel wählbares Start- und Enddatum.
    - **Zeitliche Gruppierung:** Aggregation nach Stunde, Tag, Woche oder Monat.
    - **Zielgruppen & Richtung:** Unterscheidung nach Erwachsenen/Kindern und Laufrichtung (*left to right*, *right to left*).
    - **Wetterbezug:** Schieberegler zur Filterung nach Temperaturintervallen.
+   - **Filter zurücksetzten:** Auf Ausgangszustand zurückkommen
 3. **Kartenintegration:**
-   - Interaktive Kartendarstellung der Messstellen via Leaflet.
+   - Interaktive Kartendarstellung der Messstellen via Leaflet. Und Klick-Auswahl synchronisiert mit den Messstellen.
 
 ---
 
 # Starten und Beenden des Projekts
 
-## Mit Datei (Automatisch)
+## Mit Datei (Automatisch) - nur unter Windows mit PowerShell
 
 Für das Starten der Website und des Servers kann die Datei `start-server.ps1` ausgeführt werden. Dabei werden folgende Schritte ausgeführt:
 
@@ -69,6 +67,8 @@ Für das saubere Beenden müssen die Prozesse des Backend-Servers und des Fronte
 ## Manuell
 
 Falls die Server manuell gestartet werden sollen, sind folgende Schritte auszuführen:
+
+0. **Conda Umgebung erstellen und aktivieren (nur beim ersten Mal)**
 
 1. **Backend-Server starten:**
    - Wechsle in den Backend-Ordner:
