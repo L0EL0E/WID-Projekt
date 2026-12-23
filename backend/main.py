@@ -177,8 +177,12 @@ def def_data_datenerkundung(
     return Response(agg.to_json(orient="records"), media_type="application/json")
 
 @app.middleware("http")
-def global_header(request: Request, call_next):
-    return def_global_header(request, call_next)
+async def global_header(request: Request, call_next):
+    start = time.perf_counter()
+    response = await call_next(request)
+    duration_ms = (time.perf_counter() - start) * 1000
+    response.headers["X-Process-Time"] = f"{duration_ms:.2f} ms"
+    return response
 
 @app.get("/api/spec/forschungsfrage")
 def spec_forschungsfrage():
